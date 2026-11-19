@@ -1,0 +1,41 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Base64 QR Generator</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+<body>
+    <textarea id="data" rows="10" cols="80"
+        placeholder="Paste Base64 here"></textarea>
+
+    <div id="qrcode"></div>
+
+    <script>
+        const input = document.getElementById("data");
+        const output = document.getElementById("qrcode");
+
+        input.addEventListener("input", () => {
+            output.innerHTML = "";
+
+            const data = input.value.trim();
+            const size = 1500;
+
+            for (let i = 0; i < data.length; i += size) {
+                const qr = document.createElement("div");
+                qr.style.cssText =
+                    "display:inline-block;margin:10px";
+                output.appendChild(qr);
+
+                new QRCode(qr, {
+                    text: data.slice(i, i + size),
+                    width: 300,
+                    height: 300,
+                    correctLevel: QRCode.CorrectLevel.L
+                });
+            }
+        });
+    </script>
+</body>
+</html>
