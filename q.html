@@ -3,7 +3,7 @@
 <html>
 <head>
     <meta charset="UTF-8">
-    <title>Base64 QR Generator</title>
+    <title>QR Generator</title>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 </head>
 <body>
@@ -23,17 +23,22 @@
             const size = 1500;
 
             for (let i = 0; i < data.length; i += size) {
+                const chunk = data.slice(i, i + size);
                 const qr = document.createElement("div");
                 qr.style.cssText =
-                    "display:inline-block;margin:10px";
+                    "display:inline-block;margin:10px;text-align:center;font-family:monospace";
                 output.appendChild(qr);
 
                 new QRCode(qr, {
-                    text: data.slice(i, i + size),
+                    text: chunk,
                     width: 300,
                     height: 300,
                     correctLevel: QRCode.CorrectLevel.L
                 });
+
+                const label = document.createElement("div");
+                label.textContent = `${i / size + 1}: ${chunk.slice(-4)}`;
+                qr.appendChild(label);
             }
         });
     </script>
