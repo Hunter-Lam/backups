@@ -1,0 +1,24 @@
+Applying: Add Git - Sync Changes with Patch guide
+Applying: Add AI - Task Progress Logging and Session Handover guide
+.git/rebase-apply/patch:372: trailing whitespace.
+> 
+.git/rebase-apply/patch:374: trailing whitespace.
+> 
+.git/rebase-apply/patch:376: trailing whitespace.
+> 
+.git/rebase-apply/patch:378: trailing whitespace.
+> 
+.git/rebase-apply/patch:382: trailing whitespace.
+> 
+warning: squelched 5 whitespace errors
+warning: 10 lines add whitespace errors.
+Applying: Update AGENTS.md and SOP with British English and PROGRESS.md handover rules
+warning: AGENTS.md has type 100644, expected 100755
+warning: AI 筆記操作執行 SOP.md has type 100644, expected 100755
+Applying: Rename LOG.md to PROGRESS.md and adopt rolling handover format
+error: LOG.md: does not match index
+Patch failed at 0004 Rename LOG.md to PROGRESS.md and adopt rolling handover format
+hint: Use 'git am --show-current-patch=diff' to see the failed patch
+When you have resolved this problem, run "git am --continue".
+If you prefer to skip this patch, run "git am --skip" instead.
+To restore the original branch and stop patching, run "git am --abort".
